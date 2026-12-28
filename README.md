@@ -64,7 +64,7 @@ These come from Open-Meteo's archive of previous model runs ("previous runs" API
 - `station`, `date`, `model`: the station, the day being forecast, and the model.
 - `high_f`, `low_f`, `hours`: as in the historical files.
 
-Forecasts are downloaded every few minutes, but a row is written only when a value differs from the previous
+Forecasts are downloaded about every 2 hours, but a row is written only when a value differs from the previous
 download for the same station, day and model. To get "the forecast as of time T", take the latest row with
 `recorded_utc` at or before T.
 
@@ -74,7 +74,7 @@ download for the same station, day and model. To get "the forecast as of time T"
 - `high_mean_f`, `high_sd_f`, `low_mean_f`, `low_sd_f`: the mean and standard deviation across members.
 - `member_highs_f`, `member_lows_f`: every member's value, separated by semicolons.
 
-As with recorded forecasts, a row is written only when the members change.
+Ensembles are downloaded about every 6 hours. As with recorded forecasts, a row is written only when the members change.
 
 ### observations/metar/YYYY/MM/DAY.csv
 - `report_time_utc`: the observation time in the report. The file's day is this time's UTC date.
